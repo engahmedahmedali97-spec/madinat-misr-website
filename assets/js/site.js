@@ -90,7 +90,10 @@
       loc_ar: "مصر", loc_en: "Egypt", href: "/work/client.html?c=nebu" },
     { file: "big5.jpg", name_ar: "بيج 5 السعودية · كوسترول", name_en: "Big 5 Construct Saudi · Costrol",
       desc_ar: "معارض وفعاليات", desc_en: "Events & exhibitions",
-      loc_ar: "الرياض", loc_en: "Riyadh", href: "/work/client.html?c=big5-costrol" }
+      loc_ar: "الرياض", loc_en: "Riyadh", href: "/work/client.html?c=big5-costrol" },
+    { file: "daralarab.jpg", name_ar: "دار العرب", name_en: "Dar Al Arab",
+      desc_ar: "للاستشارات الهندسية و المقاولات", desc_en: "Engineering consultancy and contracting",
+      loc_ar: "التجمع الخامس", loc_en: "Fifth Settlement" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;
