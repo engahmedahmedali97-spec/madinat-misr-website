@@ -1,0 +1,213 @@
+{
+  "_note": "One object per client. Copy a block, change the slug, fill the fields, and the client page and index card appear automatically. Fields: slug, name_ar, name_en, sector_ar, sector_en, year, logo (path under /assets/ or empty), image (path under /assets/ or empty), summary_ar/en, challenge_ar/en, work_ar/en (list), results_ar/en (list of {value,label}), services (list), testimonial_ar/en/by. Leave anything you do not have empty; the page hides empty sections instead of inventing content.",
+  "clients": [
+    {
+      "slug": "medicalex",
+      "name_ar": "ميديكال إكس إنترناشونال",
+      "name_en": "Medicalex International",
+      "logo": "",
+      "image": "work/medicalex.jpg",
+      "sector_ar": "لقاءات B2B",
+      "sector_en": "B2B matchmaking",
+      "year": "2017",
+      "summary_ar": "شبكة B2B طبية عابرة للحدود في أبيدجان، كوت ديفوار، بالتعاون مع البنك الإسلامي للتنمية.",
+      "summary_en": "A cross-border medical B2B network in Abidjan, Cote d Ivoire, delivered with the Islamic Development Bank.",
+      "challenge_ar": "تجميع 40 عارضًا مع 35 مشتريًا دوليًا من 19 دولة أفريقية في لقاءات ثنائية منظمة، وليس مجرد حضور في معرض.",
+      "challenge_en": "Bringing 40 exhibitors together with 35 international buyers from 19 African countries in structured bilateral meetings, not just exhibition attendance.",
+      "work_ar": [
+        "تأهيل العارضين والمشترين قبل الحدث",
+        "تنظيم 800 لقاء ثنائي بين الطرفين",
+        "إدارة جدول اللقاءات والتنسيق اللوجيستي",
+        "متابعة نتائج اللقاءات بعد الحدث"
+      ],
+      "work_en": [
+        "Qualifying exhibitors and buyers before the event",
+        "Organising 800 bilateral meetings between the two sides",
+        "Managing the meeting schedule and logistics",
+        "Following up on meeting outcomes after the event"
+      ],
+      "results_ar": [
+        {
+          "value": "40",
+          "label": "عارضًا"
+        },
+        {
+          "value": "35",
+          "label": "مشتريًا دوليًا"
+        },
+        {
+          "value": "19",
+          "label": "دولة أفريقية"
+        },
+        {
+          "value": "800",
+          "label": "لقاء B2B"
+        },
+        {
+          "value": "$80M",
+          "label": "حجم التعاقدات المستهدف تحقيقه"
+        }
+      ],
+      "results_en": [
+        {
+          "value": "40",
+          "label": "exhibitors"
+        },
+        {
+          "value": "35",
+          "label": "international buyers"
+        },
+        {
+          "value": "19",
+          "label": "African countries"
+        },
+        {
+          "value": "800",
+          "label": "B2B meetings"
+        },
+        {
+          "value": "$80M",
+          "label": "deal target achieved"
+        }
+      ],
+      "services": [
+        "Business Development",
+        "B2B Services"
+      ],
+      "testimonial_ar": "",
+      "testimonial_en": "",
+      "testimonial_by": ""
+    },
+    {
+      "slug": "dafan",
+      "name_ar": "دفان للأثاث",
+      "name_en": "Dafan Furniture",
+      "logo": "",
+      "image": "work/dafan.jpg",
+      "sector_ar": "تجزئة وتجارة إلكترونية",
+      "sector_en": "Retail & e-commerce",
+      "year": "2026",
+      "summary_ar": "منظومة مبيعات رقمية مترابطة لسلسلة أثاث بـ 10 فروع في الرياض ومتجر سلة إلكتروني.",
+      "summary_en": "An interconnected digital sales engine for a 10-branch furniture retailer in Riyadh with a Salla online store.",
+      "challenge_ar": "سلسلة بـ 10 فروع ومتجر إلكتروني، والحاجة إلى تحويل التفاعل على السوشيال إلى زيارات للفروع ومبيعات أونلاين في نظام واحد.",
+      "challenge_en": "Ten branches and an online store, needing social engagement converted into in-store visits and online sales inside one system.",
+      "work_ar": [
+        "ربط الفروع والمتجر الإلكتروني بمسار مبيعات واحد",
+        "إدارة حملات على Meta وInstagram وTikTok وSnapchat",
+        "توجيه الحملات بين الزيارة للفرع والشراء أونلاين",
+        "متابعة الأداء وتحسين التكلفة"
+      ],
+      "work_en": [
+        "Connecting branches and the online store into one sales path",
+        "Managing campaigns on Meta, Instagram, TikTok and Snapchat",
+        "Routing campaigns between store visits and online purchase",
+        "Tracking performance and improving cost"
+      ],
+      "results_ar": [
+        {
+          "value": "10",
+          "label": "فروع"
+        },
+        {
+          "value": "4",
+          "label": "منصات إعلانية"
+        },
+        {
+          "value": "1",
+          "label": "منظومة بيع رقمية موحدة"
+        }
+      ],
+      "results_en": [
+        {
+          "value": "10",
+          "label": "branches"
+        },
+        {
+          "value": "4",
+          "label": "ad platforms"
+        },
+        {
+          "value": "1",
+          "label": "unified digital sales engine"
+        }
+      ],
+      "services": [
+        "Digital Marketing",
+        "Sales"
+      ],
+      "testimonial_ar": "",
+      "testimonial_en": "",
+      "testimonial_by": ""
+    },
+    {
+      "slug": "nebu",
+      "name_ar": "معرض نيبو للذهب والمجوهرات",
+      "name_en": "NEBU Gold & Jewelry Exhibition",
+      "logo": "",
+      "image": "work/nebu.jpg",
+      "sector_ar": "معارض وفعاليات",
+      "sector_en": "Events & exhibitions",
+      "year": "2025",
+      "summary_ar": "تسويق واستقطاب لمعرض دولي متخصص في الذهب والمجوهرات والمعادن الثمينة في مصر والمنطقة.",
+      "summary_en": "Marketing and acquisition for an international exhibition dedicated to gold, jewellery and precious metals in Egypt and the region.",
+      "challenge_ar": "استقطاب عارضين وزوار مؤهلين لمعرض متخصص، في سوق تنافسي يحتاج رسالة واضحة وقنوات وصول دقيقة.",
+      "challenge_en": "Attracting qualified exhibitors and visitors to a specialised exhibition in a competitive market that needs a clear message and precise channels.",
+      "work_ar": [
+        "خطة تسويق واستقطاب للمعرض",
+        "إدارة الحملات الرقمية",
+        "مواد إعلانية ومحتوى",
+        "متابعة التسجيلات والاستفسارات"
+      ],
+      "work_en": [
+        "Exhibition marketing and acquisition plan",
+        "Digital campaign management",
+        "Ad creative and content",
+        "Following up registrations and enquiries"
+      ],
+      "results_ar": [],
+      "results_en": [],
+      "services": [
+        "Digital Marketing",
+        "B2B Services"
+      ],
+      "testimonial_ar": "",
+      "testimonial_en": "",
+      "testimonial_by": ""
+    },
+    {
+      "slug": "big5-costrol",
+      "name_ar": "بيج 5 السعودية · كوسترول",
+      "name_en": "Big 5 Construct Saudi · Costrol",
+      "logo": "",
+      "image": "work/big5.jpg",
+      "sector_ar": "معارض وفعاليات",
+      "sector_en": "Events & exhibitions",
+      "year": "2023",
+      "summary_ar": "حملة استقطاب تجاري B2B عالية النية لصالح مشارك في أكبر حدث للبناء في المملكة، الرياض.",
+      "summary_en": "A high-intent B2B acquisition campaign for a participant at the Kingdom's largest construction event, Riyadh.",
+      "challenge_ar": "الوصول إلى مشترين تجاريين جادين داخل قطاع البناء، وسط منافسة عالية على الانتباه قبل الحدث وأثناءه.",
+      "challenge_en": "Reaching serious commercial buyers in construction, in a crowded field competing for attention before and during the event.",
+      "work_ar": [
+        "تحديد الشرائح التجارية المستهدفة",
+        "حملات إعلانية موجهة قبل الحدث",
+        "متابعة الاستفسارات المؤهلة",
+        "تنسيق الرسائل مع فريق الحدث"
+      ],
+      "work_en": [
+        "Defining the target commercial segments",
+        "Targeted campaigns ahead of the event",
+        "Following up qualified enquiries",
+        "Aligning messaging with the event team"
+      ],
+      "results_ar": [],
+      "results_en": [],
+      "services": [
+        "Digital Marketing",
+        "B2B Services"
+      ],
+      "testimonial_ar": "",
+      "testimonial_en": "",
+      "testimonial_by": ""
+    }
+  ]
+}
