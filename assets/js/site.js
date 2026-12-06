@@ -4,6 +4,29 @@
   var lang = localStorage.getItem(LANG_KEY) || "ar";
 
   function C() { return window.COPY[lang]; }
+
+  function setMeta(title, description) {
+    if (title) document.title = title;
+    function put(sel, attr, val) {
+      if (!val) return;
+      var el = document.head.querySelector(sel);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr.indexOf("property=") === 0 ? "property" : "name", attr.split("=")[1]);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", val);
+    }
+    if (description) {
+      put('meta[name="description"]', "name=description", description);
+      put('meta[property="og:description"]', "property=og:description", description);
+    }
+    if (title) {
+      put('meta[property="og:title"]', "property=og:title", title);
+      put('meta[name="twitter:title"]', "name=twitter:title", title);
+    }
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -295,7 +318,9 @@
       }
       var isAr = lang === "ar";
       var name = isAr ? c.name_ar : c.name_en, sector = isAr ? c.sector_ar : c.sector_en;
-      document.title = name + " | " + d.common.company;
+      var summary = isAr ? c.summary_ar : c.summary_en;
+      document.title = name + " · " + sector + " | " + d.common.company;
+      setMeta(name + " · " + sector + " | " + d.common.company, summary);
       var work = (isAr ? c.work_ar : c.work_en) || [];
       var res = (isAr ? c.results_ar : c.results_en) || [];
       var quote = isAr ? c.testimonial_ar : c.testimonial_en;
