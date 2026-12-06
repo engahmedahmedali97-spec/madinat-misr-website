@@ -51,13 +51,20 @@ h2.h{font-size:clamp(24px,3.2vw,38px);color:var(--maroon)}
 .lang-btn{border:1px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .lang-btn:hover{background:var(--maroon);color:#fff}
 .burger{display:none;background:none;border:0;font-size:22px;line-height:1;padding:8px;cursor:pointer;color:var(--maroon)}
-@media(max-width:960px){
+/* The seven links plus the logo, EN and the quote button need 938px, so the
+   bar only collapses below 960. Collapsed, the logo keeps the start edge and
+   the cluster (burger, EN, quote button) sits on the opposite edge. */
+@media(max-width:959px){
   .main-nav{position:fixed;inset:74px 0 auto 0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 18px;display:none;max-height:calc(100vh - 74px);overflow:auto}
   .main-nav.open{display:flex}
   .main-nav>a,.main-nav .menu-toggle{padding:13px 6px;border-bottom:1px solid var(--line);border-radius:0;text-align:start;font-size:16px}
   .has-menu .menu{position:static;display:block;border:0;box-shadow:none;padding:0 0 0 12px;min-width:0}
   .has-menu .menu a{padding:10px 6px;font-size:14px}
   .burger{display:block}
+  .head-actions{margin-inline-start:auto}
+}
+/* phones: the quote button leaves the bar (it is still the hero and menu CTA) */
+@media(max-width:600px){
   .head-actions .btn{display:none}
 }
 
@@ -66,6 +73,8 @@ h2.h{font-size:clamp(24px,3.2vw,38px);color:var(--maroon)}
 .hero:after{content:"";position:absolute;inset-inline-end:-160px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.05)}
 .hero .wrap{position:relative;z-index:1;max-width:980px}
 .hero h1{font-size:clamp(30px,4.6vw,54px);letter-spacing:-.5px}
+/* keep the headline from leaving a single word on its own line on tablets */
+@media(max-width:1024px){.hero h1{text-wrap:balance}}
 .hero .sub{color:rgba(255,255,255,.9);font-size:clamp(16px,1.6vw,19px);margin-top:18px;max-width:70ch}
 .hero .btn-row{margin-top:30px}
 .hero .btn{background:#fff;color:var(--maroon);border-color:#fff}
