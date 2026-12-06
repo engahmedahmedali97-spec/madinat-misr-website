@@ -304,6 +304,20 @@
     return '<a class="card client-card link" href="/work/client.html?c=' + encodeURIComponent(c.slug) + '">' + media + '<div class="body"><span class="num">' + esc(sector) + "</span><h3>" + esc(name) + "</h3><p>" + esc(sum) + '</p><span class="more">' + esc(d.work.view) + " &larr;</span></div></a>";
   }
 
+  function projectCard(c) {
+    var d = C(), isAr = lang === "ar", name = isAr ? c.name_ar : c.name_en, sector = isAr ? c.sector_ar : c.sector_en;
+    var sum = isAr ? c.summary_ar : c.summary_en;
+    var work = (isAr ? c.work_ar : c.work_en) || [], res = (isAr ? c.results_ar : c.results_en) || [];
+    var href = "/work/client.html?c=" + encodeURIComponent(c.slug);
+    var L = isAr ? { ach: "الإنجازات", scale: "الحجم", contrib: "مساهمة مدينة مصر" } : { ach: "Achievements", scale: "The scale", contrib: "Madinat Misr's contribution" };
+    var photo = c.image ? '<img src="/assets/' + esc(c.image) + '" alt="' + esc(name) + '" loading="lazy">' : '<span class="pc-ph">' + esc(name) + "</span>";
+    var panel = '<div class="pc-panel"><span class="pc-tag">' + L.ach + "</span><p>" + esc(sum) + "</p>" +
+      (res.length ? '<h4>' + L.scale + '</h4><div class="pc-scale">' + res.map(function (r) { return "<div><b>" + esc(r.value) + "</b><span>" + esc(r.label) + "</span></div>"; }).join("") + "</div>" : "") +
+      (work.length ? '<h4>' + L.contrib + '</h4><ul>' + work.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+    return '<article class="pcard"><a class="pc-top" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="pc-photo">' + photo + "</div>" + panel + "</a>" +
+      '<div class="pc-foot"><span class="num">' + esc(sector) + "</span><h3>" + esc(name) + '</h3><a class="more" href="' + href + '">' + esc(d.work.view) + " &larr;</a></div></article>";
+  }
+
   function renderServicesIndex() {
     var d = C(), m = $("main");
     document.title = (lang === "ar" ? "خدماتنا" : "Services") + " | " + d.common.company;
@@ -374,7 +388,7 @@
     document.title = d.work.h + " | " + d.common.company;
     m.innerHTML = crumbs([[d.nav.work]]) +
       '<section class="hero" style="padding:70px 0 60px"><div class="wrap"><h1>' + esc(d.work.h) + '</h1><p class="sub">' + esc(d.work.sub) + "</p></div></section>" +
-      '<section class="section"><div class="wrap"><p class="eyebrow" style="margin-bottom:6px">' + esc(d.work.filterLabel) + '</p><div class="chips" id="filters"></div><p class="sub" id="count" style="font-size:14px;margin:12px 0 0"></p><div class="grid g3" id="workGrid" style="margin-top:26px"></div></div></section>' +
+      '<section class="section"><div class="wrap"><p class="eyebrow" style="margin-bottom:6px">' + esc(d.work.filterLabel) + '</p><div class="chips" id="filters"></div><p class="sub" id="count" style="font-size:14px;margin:12px 0 0"></p><div class="pc-list" id="workGrid" style="margin-top:26px"></div></div></section>' +
       ctaBand(d.work.ctaH, d.work.ctaP);
     loadClients().then(function (list) {
       var grid = $("#workGrid"), chips = $("#filters"), count = $("#count");
@@ -383,7 +397,7 @@
       chips.innerHTML = ['<button class="chip on" data-sector="*">' + esc(d.work.all) + "</button>"].concat(sectors.map(function (s) { return '<button class="chip" data-sector="' + esc(s) + '">' + esc(s) + "</button>"; })).join("");
       function paint(filter) {
         var shown = list.filter(function (c) { return filter === "*" || (lang === "ar" ? c.sector_ar : c.sector_en) === filter; });
-        grid.innerHTML = shown.length ? shown.map(clientCard).join("") : '<div class="empty" style="grid-column:1/-1">' + esc(d.work.empty) + "</div>";
+        grid.innerHTML = shown.length ? shown.map(projectCard).join("") : '<div class="empty" style="grid-column:1/-1">' + esc(d.work.empty) + "</div>";
         count.textContent = shown.length + " " + d.work.count;
       }
       $$(".chip", chips).forEach(function (b) {
