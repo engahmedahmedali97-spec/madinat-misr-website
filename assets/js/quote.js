@@ -222,6 +222,7 @@
         "&body=" + encodeURIComponent(waLines(p).join("\n"));
       box.innerHTML = '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">' + esc(qq.waBtn) +
         '</a><a class="btn outline" href="' + mail + '">' + esc(qq.mailBtn) + "</a>";
+      if (st.scrollIntoView) st.scrollIntoView({ block: "center" });
     }
 
     function supaPost(p) {

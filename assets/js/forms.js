@@ -75,6 +75,7 @@
       "&body=" + encodeURIComponent(waLines(data, type).join("\n"));
     box.innerHTML = '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">' + d.quote.waBtn +
       '</a><a class="btn outline" href="' + mail + '">' + d.quote.mailBtn + "</a>";
+    if (st && st.scrollIntoView) st.scrollIntoView({ block: "center" });
   }
 
   function status(form, msg, kind) {
