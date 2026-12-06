@@ -37,7 +37,8 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function h(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; }
 
-  var CONTACT = { phone: "01006993222", intl: "+201099766697", tel2: "+20 10 227 552 34", wa: "201099766697", email: "info@madinatmisr.com" };
+  /* One number for calls and WhatsApp. */
+  var CONTACT = { phone: "01006993222", intl: "+201006993222", wa: "201006993222", email: "info@madinatmisr.com" };
   var SOCIALS = [
     { label: "Facebook", url: "https://www.facebook.com/madinatmisrsolutions" },
     { label: "Instagram", url: "https://www.instagram.com/madinatmisr" },
@@ -49,16 +50,13 @@
   var OFFICES = [
     { key: "nasr", ar: "المقر الرئيسي · مدينة نصر", en: "Main office · Nasr City",
       arAddr: "1 شارع مصطفى النحاس، محور عباس العقاد، مبنى 1، القاهرة",
-      enAddr: "1 Moustafa El Nahas Street, Abbas El Akkad Axis, Building 1, Cairo",
-      tel: "+20 10 227 552 34" },
+      enAddr: "1 Moustafa El Nahas Street, Abbas El Akkad Axis, Building 1, Cairo" },
     { key: "roxy", ar: "مصر الجديدة · روكسي", en: "Heliopolis · Roxy",
       arAddr: "1 ميدان روكسي، مصر الجديدة، برج B، الدور التاسع، مكتب 902، القاهرة",
-      enAddr: "1 Roxy Square, Heliopolis, Tower B, 9th floor, office 902, Cairo",
-      tel: "+20 10 227 552 34" },
+      enAddr: "1 Roxy Square, Heliopolis, Tower B, 9th floor, office 902, Cairo" },
     { key: "mohandessin", ar: "المهندسين · الجيزة", en: "Mohandessin · Giza",
       arAddr: "10 شارع جزيرة العرب، المهندسين، الجيزة، الدور الأول، مكتب 8",
-      enAddr: "10 Geziret El Arab Street, Mohandessin, Giza, 1st floor, office 8",
-      tel: "+20 10 997 666 97" }
+      enAddr: "10 Geziret El Arab Street, Mohandessin, Giza, 1st floor, office 8" }
   ];
   function officeName(o) { return lang === "ar" ? o.ar : o.en; }
   function officeAddr(o) { return lang === "ar" ? o.arAddr : o.enAddr; }
@@ -131,8 +129,7 @@
       '<li><a href="' + PROFILE + '" download>' + esc(d.common.profile) + "</a></li></ul></div>" +
       "<div><h4>" + esc(d.nav.contact) + "</h4><ul>" +
       "<li>" + esc(officeName(o)) + "<br>" + esc(officeAddr(o)) + "</li>" +
-      '<li><a href="tel:+201099766697" dir="ltr" style="display:inline-block">' + CONTACT.intl + "</a></li>" +
-      '<li><a href="tel:+201022755234" dir="ltr" style="display:inline-block">' + CONTACT.tel2 + "</a></li>" +
+      '<li><a href="tel:' + CONTACT.intl + '" dir="ltr" style="display:inline-block">' + CONTACT.phone + "</a></li>" +
       '<li><a href="https://wa.me/' + CONTACT.wa + '">' + esc(d.common.whatsapp) + "</a></li>" +
       '<li><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></li></ul></div>" +
       "</div>" +
@@ -164,7 +161,7 @@
   function contactList() {
     var d = C();
     return '<div class="contact-list">' +
-      '<a class="btn" style="width:100%;justify-content:center;margin-bottom:10px" href="https://wa.me/' + CONTACT.wa + '" target="_blank" rel="noopener">' + esc(d.common.whatsapp) + " · " + CONTACT.intl + "</a>" +
+      '<a class="btn" style="width:100%;justify-content:center;margin-bottom:10px" href="https://wa.me/' + CONTACT.wa + '" target="_blank" rel="noopener">' + esc(d.common.whatsapp) + "</a>" +
       '<a class="btn outline" style="width:100%;justify-content:center;margin-bottom:10px" href="tel:' + CONTACT.phone + '">' + esc(d.common.phone) + " · " + CONTACT.phone + "</a>" +
       '<a class="btn outline" style="width:100%;justify-content:center" href="mailto:' + CONTACT.email + '">' + esc(d.common.email) + " · " + CONTACT.email + "</a>" +
       '<p class="sub" style="font-size:14px;margin-top:14px">' + esc(d.common.hours) + "</p></div>";
