@@ -1,7 +1,7 @@
 /* Multi-step, service-specific quote form. */
 (function () {
   var CFG = window.SITE_CONFIG || {};
-  var WA = CFG.whatsapp || "201099766697";
+  var WA = CFG.whatsapp || "201006993222";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {

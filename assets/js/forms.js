@@ -1,7 +1,7 @@
 /* Inline validation + submit for quote, contact and careers forms. */
 (function () {
   var CFG = window.SITE_CONFIG || {};
-  var WA = CFG.whatsapp || "201099766697";
+  var WA = CFG.whatsapp || "201006993222";
 
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
   function isPhone(v) { var d = digits(v); return d.length >= 10 && d.length <= 15; }

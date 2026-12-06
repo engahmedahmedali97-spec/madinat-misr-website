@@ -1,6 +1,10 @@
 /* Site settings. Change phone / email / Supabase keys here only. */
 window.SITE_CONFIG = {
-  whatsapp: "201099766697",     /* international format, digits only */
+  /* Where a FORM submission is sent (the WhatsApp button a visitor gets when the
+     backend is not configured). The business number, digits only.
+     Printed contact links and the floating WhatsApp button are in the pages and
+     site.js, not here. */
+  whatsapp: "201006993222",
   phone: "01006993222",
   email: "info@madinatmisr.com",
   /* Supabase (free): Project Settings > API. Leave empty to send every form to WhatsApp only. */
