@@ -114,7 +114,10 @@
       loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
     { file: "bowfin.jpg", name_ar: "Bowfin", name_en: "Bowfin",
       desc_ar: "مصنع قوارب", desc_en: "Boat manufacturer",
-      loc_ar: "السادس من أكتوبر", loc_en: "6th of October" }
+      loc_ar: "السادس من أكتوبر", loc_en: "6th of October" },
+    { file: "adala.jpg", name_ar: "مركز العدالة لأعمال المحاماة", name_en: "Adala Law Firm",
+      desc_ar: "مكتب محاماة", desc_en: "Law firm",
+      loc_ar: "مدينة الشروق", loc_en: "Al Shorouk City" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;
