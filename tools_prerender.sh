@@ -15,7 +15,11 @@ for p in $PAGES; do
 import sys
 p=sys.argv[1]
 s=open(p,encoding="utf-8").read()
+import re
 s=s.replace(' class="js-motion"','')
+# never bake marquee clones into the saved HTML: crawlers and reduced-motion
+# visitors would see every duplicated logo as a real tile
+s=re.sub(r'<(figure|a)\b[^>]*\bclass="logo-item"[^>]*\baria-hidden="true"[^>]*>.*?</\1>','',s,flags=re.S)
 open(p,"w",encoding="utf-8").write(s)
 CLEAN
   if grep -q 'class="site-head"' "$tmp" && grep -q '</main>' "$tmp"; then

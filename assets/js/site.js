@@ -106,12 +106,15 @@
     { file: "fadl.jpg", name_ar: "عيادات فضل", name_en: "Fadl Clinics",
       desc_ar: "عيادات عامة", desc_en: "General clinics",
       loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
-    { file: "sharqawy.jpg", name_ar: "El Sharqawy Motors", name_en: "El Sharqawy Motors",
-      desc_ar: "سيارات جديدة ومستعملة", desc_en: "New and used cars",
-      loc_ar: "شبرا", loc_en: "Shoubra" },
-    { file: "timetech.jpg", name_ar: "Time Technology", name_en: "Time Technology",
-      desc_ar: "حلول الطاقة الشمسية", desc_en: "Solar solutions",
-      loc_ar: "مصر", loc_en: "Egypt" }
+    { file: "egybeauty.jpg", name_ar: "Egy Beauty Africa", name_en: "Egy Beauty Africa",
+      desc_ar: "مستحضرات تجميل وعطور", desc_en: "Cosmetics and perfumes",
+      loc_ar: "مصر", loc_en: "Egypt" },
+    { file: "hydepark.jpg", name_ar: "Hyde Park Developments", name_en: "Hyde Park Developments",
+      desc_ar: "شركة تطوير عقاري", desc_en: "Real estate development company",
+      loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
+    { file: "bowfin.jpg", name_ar: "Bowfin", name_en: "Bowfin",
+      desc_ar: "مصنع قوارب", desc_en: "Boat manufacturer",
+      loc_ar: "السادس من أكتوبر", loc_en: "6th of October" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;

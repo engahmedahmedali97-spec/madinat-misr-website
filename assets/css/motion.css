@@ -64,6 +64,11 @@
   direction: ltr;
   animation: logoScroll 42s linear infinite;
 }
+/* clones exist only while the marquee really scrolls; nothing else shows them */
+.logo-strip .track > [aria-hidden="true"] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .logo-strip .track > [data-clone][aria-hidden="true"] { display: flex; }
+}
 .js-motion .logo-strip:hover .track,
 .js-motion .logo-strip:focus-within .track { animation-play-state: paused; }
 .js-motion .logo-strip .logo-item { flex: 0 0 auto; width: 200px; }

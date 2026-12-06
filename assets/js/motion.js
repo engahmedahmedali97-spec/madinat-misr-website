@@ -48,7 +48,8 @@
     requestAnimationFrame(frame);
   }
 
-  /* logo strip: duplicate the row so it can scroll seamlessly */
+  /* logo strip: wrap the row in a track, and duplicate it only while the
+     marquee is really scrolling, so no visitor ever sees a repeated logo */
   function buildMarquee() {
     var strip = document.querySelector(".logo-strip");
     if (!strip || strip.getAttribute("data-marquee") === "1") return;
@@ -57,15 +58,30 @@
     var track = document.createElement("div");
     track.className = "track";
     items.forEach(function (n) { track.appendChild(n); });
-    items.forEach(function (n) {
-      var c = n.cloneNode(true);
-      c.setAttribute("aria-hidden", "true");
-      c.setAttribute("tabindex", "-1");
-      track.appendChild(c);
-    });
     strip.innerHTML = "";
     strip.appendChild(track);
     strip.setAttribute("data-marquee", "1");
+
+    var originals = Array.prototype.slice.call(track.children);
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function sync() {
+      var clones = Array.prototype.slice.call(track.querySelectorAll("[data-clone]"));
+      if (reduced.matches) {
+        clones.forEach(function (c) { c.parentNode.removeChild(c); });
+      } else if (!clones.length) {
+        originals.forEach(function (n) {
+          var c = n.cloneNode(true);
+          c.setAttribute("data-clone", "1");
+          c.setAttribute("aria-hidden", "true");
+          c.setAttribute("tabindex", "-1");
+          track.appendChild(c);
+        });
+      }
+    }
+    sync();
+    if (reduced.addEventListener) reduced.addEventListener("change", sync);
+    else if (reduced.addListener) reduced.addListener(sync);
   }
 
   /* home hero: crossfade the photo sequence as the page scrolls.
