@@ -158,4 +158,9 @@
   }
 
   window.initForms = initForms;
+  /* site.js renders the page while this file is still loading, so its
+     window.initForms() call finds nothing to bind. Bind here once the DOM is
+     ready; the __bound flag keeps it from binding twice. */
+  if (document.readyState !== "loading") initForms();
+  else document.addEventListener("DOMContentLoaded", initForms);
 })();
