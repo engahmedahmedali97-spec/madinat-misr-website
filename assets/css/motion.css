@@ -66,6 +66,8 @@
 }
 .js-motion .logo-strip:hover .track,
 .js-motion .logo-strip:focus-within .track { animation-play-state: paused; }
+.js-motion .logo-strip .logo-item { flex: 0 0 auto; width: 200px; }
+.js-motion .logo-strip .logo-item .logo-cap { white-space: normal; }
 .js-motion .logo-strip img {
   max-height: 52px;
   width: auto;
@@ -100,6 +102,11 @@
 @media (prefers-reduced-motion: reduce) {
   .js-motion .hero::before,
   .js-motion .hero::after,
+  /* phones: show every logo with its name instead of a slow marquee */
+  .js-motion .logo-strip { -webkit-mask-image: none; mask-image: none; padding: 22px 16px; }
+  .js-motion .logo-strip .track { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 12px; width: auto; animation: none !important; }
+  .js-motion .logo-strip .track > [aria-hidden="true"] { display: none; }
+  .js-motion .logo-strip .logo-item { width: auto; }
   .js-motion .logo-strip .track { animation: none !important; }
   .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .js-motion .card, .js-motion .btn, .js-motion .chip, .js-motion .office { transition: none !important; }

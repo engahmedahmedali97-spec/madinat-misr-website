@@ -46,7 +46,60 @@
   ];
   var AI_URL = "https://www.madinatmisr.com/ai.html";
   var PROFILE = "/assets/Madinat_Misr_Company_Profile.pdf";
-  var LOGOS = ["logo1.jpg","logo2.jpg","logo3.jpg","logo4.jpg","logo5.jpg","logo6.jpg","logo7.jpg","logo8.jpg","logo9.jpg","logo10.jpg","logo11.jpg"];
+  /* Logo strip. Names and descriptions are the client's own words; the artwork
+     for logo10 (Kortech) was removed at his request. */
+  var LOGOS = [
+    { file: "logo1.jpg", name_ar: "SSS — Smart Station Solutions", name_en: "SSS — Smart Station Solutions",
+      desc_ar: "شركة تيارات خفيفة وتكامل أنظمة", desc_en: "Light current and system integrator company",
+      loc_ar: "السادس من أكتوبر", loc_en: "6th of October" },
+    { file: "logo2.jpg", name_ar: "بيت القانون", name_en: "Bayt Law",
+      desc_ar: "مكتب محاماة واستشارات قانونية", desc_en: "Law office and legal consulting",
+      loc_ar: "مدينة الشروق", loc_en: "Shorouk City" },
+    { file: "logo3.jpg", name_ar: "Smart City IT", name_en: "Smart City IT",
+      desc_ar: "موزع وشريك Huawei في مصر، وحلول إنترنت الأشياء بأجهزة Huawei", desc_en: "Huawei distributor and partner in Egypt, IoT with Huawei devices",
+      loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
+    { file: "logo4.jpg", name_ar: "WTOI — معهد منظمة التجارة العالمية", name_en: "WTOI",
+      desc_ar: "دورات التصدير والشحن والتخليص الجمركي", desc_en: "Export, shipping and customs clearance courses",
+      loc_ar: "القاهرة", loc_en: "Cairo" },
+    { file: "logo5.jpg", name_ar: "الأبواب الفريدة", name_en: "Unique Doors",
+      desc_ar: "أبواب مصفحة", desc_en: "Armored doors",
+      loc_ar: "السعودية", loc_en: "Saudi Arabia" },
+    { file: "logo6.jpg", name_ar: "Samar Amr Beauty Zone", name_en: "Samar Amr Beauty Zone",
+      desc_ar: "صالون تجميل ومستحضرات تجميل", desc_en: "Beauty salon and cosmetics",
+      loc_ar: "مدينة الرحاب", loc_en: "El Rehab City" },
+    { file: "logo7.jpg", name_ar: "اليابانية للتسويق العقاري", name_en: "Al Yabania Real Estate",
+      desc_ar: "تسويق عقاري", desc_en: "Real estate",
+      loc_ar: "مدينتي", loc_en: "Madinaty" },
+    { file: "logo8.jpg", name_ar: "B2B Matchmaking", name_en: "B2B Matchmaking",
+      desc_ar: "ربط الشركات وتسهيل الشراكات", desc_en: "Business matchmaking",
+      loc_ar: "القاهرة", loc_en: "Cairo" },
+    { file: "logo9.jpg", name_ar: "Glowy Skin", name_en: "Glowy Skin",
+      desc_ar: "عيادة جلدية", desc_en: "Dermatologist clinic",
+      loc_ar: "مدينة نصر", loc_en: "Nasr City" },
+    { file: "logo11.jpg", name_ar: "Talk-Ease", name_en: "Talk-Ease",
+      desc_ar: "شركة مراكز اتصال", desc_en: "Call center company",
+      loc_ar: "الولايات المتحدة", loc_en: "USA" },
+    { file: "medicalex.jpg", name_ar: "ميديكال إكس إنترناشونال", name_en: "Medicalex International",
+      desc_ar: "لقاءات B2B", desc_en: "B2B matchmaking",
+      loc_ar: "كوت ديفوار", loc_en: "Côte d'Ivoire", href: "/work/client.html?c=medicalex" },
+    { file: "dafan.jpg", name_ar: "دفان للأثاث", name_en: "Dafan Furniture",
+      desc_ar: "تجزئة وتجارة إلكترونية", desc_en: "Retail & e-commerce",
+      loc_ar: "الرياض", loc_en: "Riyadh", href: "/work/client.html?c=dafan" },
+    { file: "nebu.jpg", name_ar: "معرض نيبو للذهب والمجوهرات", name_en: "NEBU Gold & Jewelry Exhibition",
+      desc_ar: "معارض وفعاليات", desc_en: "Events & exhibitions",
+      loc_ar: "مصر", loc_en: "Egypt", href: "/work/client.html?c=nebu" }
+  ];
+  function logoItem(l) {
+    var name = lang === "ar" ? l.name_ar : l.name_en;
+    var desc = lang === "ar" ? l.desc_ar : l.desc_en;
+    var loc = lang === "ar" ? l.loc_ar : l.loc_en;
+    var alt = name + (desc ? " — " + desc : "") + (loc ? " — " + loc : "");
+    var inner = '<img src="/assets/clients/' + l.file + '" alt="' + esc(alt) + '" loading="lazy">' +
+      '<span class="logo-cap"><b>' + esc(name) + "</b><span>" + esc(desc) + (loc ? " · " + esc(loc) : "") + "</span></span>";
+    return l.href
+      ? '<a class="logo-item" href="' + l.href + '">' + inner + "</a>"
+      : '<figure class="logo-item">' + inner + "</figure>";
+  }
   var OFFICES = [
     { key: "nasr", ar: "المقر الرئيسي · مدينة نصر", en: "Main office · Nasr City",
       arAddr: "1 شارع مصطفى النحاس، محور عباس العقاد، مبنى 1، القاهرة",
@@ -186,7 +239,7 @@
       '<div class="wrap"><div class="stats">' + d.home.stats.map(function (s) {
         return '<div class="stat"><b>' + esc(s.v) + "</b><span>" + esc(s.l) + "</span></div>";
       }).join("") + "</div></div>" +
-      '<section class="section tight"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">' + esc(d.common.trusted) + '</p><div class="logo-strip">' + LOGOS.map(function (n) { return '<img src="/assets/clients/' + n + '" alt="" loading="lazy">'; }).join("") + "</div></div></section>" +
+      '<section class="section tight"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">' + esc(d.common.trusted) + '</p><div class="logo-strip">' + LOGOS.map(logoItem).join("") + "</div></div></section>" +
       '<section class="section"><div class="wrap"><span class="eyebrow">' + esc(d.nav.services) + "</span><h2 class=\"h\">" + esc(d.home.servicesH) + '</h2><p class="sub">' + esc(d.home.servicesSub) + '</p><div class="grid g3" style="margin-top:34px">' +
       d.home.services.map(function (s) {
         return '<a class="card link" href="/services/' + s.slug + '.html"><span class="num">' + esc(s.n) + "</span><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p><ul>" + s.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul><span class="more">' + esc(d.cta.explore) + " &larr;</span></a>";
@@ -332,7 +385,9 @@
       var res = (isAr ? c.results_ar : c.results_en) || [];
       var quote = isAr ? c.testimonial_ar : c.testimonial_en;
       m.innerHTML = crumbs([[d.nav.work, "/work/index.html"], [name]]) +
-        '<section class="hero" style="padding:64px 0 56px"><div class="wrap"><span class="kicker">' + esc(sector) + " · " + esc(c.year) + "</span><h1>" + esc(name) + '</h1><p class="sub">' + esc(isAr ? c.summary_ar : c.summary_en) + '</p><div class="badges">' + (c.services || []).map(function (x) { return '<span class="badge">' + esc(x) + "</span>"; }).join("") + "</div></div></section>" +
+        '<section class="hero" style="padding:64px 0 56px"><div class="wrap">' +
+        (c.logo ? '<img class="case-logo" src="/assets/' + esc(c.logo) + '" alt="' + esc(name) + '">' : "") +
+        '<span class="kicker">' + esc(sector) + " · " + esc(c.year) + "</span><h1>" + esc(name) + '</h1><p class="sub">' + esc(isAr ? c.summary_ar : c.summary_en) + '</p><div class="badges">' + (c.services || []).map(function (x) { return '<span class="badge">' + esc(x) + "</span>"; }).join("") + "</div></div></section>" +
         (c.image ? '<div class="wrap"><img class="case-img" src="/assets/' + esc(c.image) + '" alt="' + esc(name) + '"></div>' : "") +
         '<section class="section"><div class="wrap"><div class="two-col"><div><h2 class="h">' + esc(d.client.challenge) + '</h2><p class="sub">' + esc((isAr ? c.challenge_ar : c.challenge_en) || "—") + '</p></div><div><h2 class="h">' + esc(d.client.workDone) + '</h2><ul class="checklist" style="margin-top:14px">' + (work.length ? work.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") : '<li class="muted">—</li>') + "</ul></div></div>" +
         '<h2 class="h" style="margin-top:44px">' + esc(d.client.results) + '</h2><div class="kpi-row">' + (res.length ? res.map(function (r) { return '<div class="kpi"><b>' + esc(r.value) + "</b><span>" + esc(r.label) + "</span></div>"; }).join("") : '<p class="sub">—</p>') + "</div>" +
