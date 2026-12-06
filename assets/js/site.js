@@ -93,7 +93,10 @@
       loc_ar: "الرياض", loc_en: "Riyadh", href: "/work/client.html?c=big5-costrol" },
     { file: "daralarab.jpg", name_ar: "دار العرب", name_en: "Dar Al Arab",
       desc_ar: "للاستشارات الهندسية و المقاولات", desc_en: "Engineering consultancy and contracting",
-      loc_ar: "التجمع الخامس", loc_en: "Fifth Settlement" }
+      loc_ar: "التجمع الخامس", loc_en: "Fifth Settlement" },
+    { file: "valuvera.jpg", name_ar: "Valuvera", name_en: "Valuvera",
+      desc_ar: "علامة ملابس رياضية", desc_en: "Sportswear brand",
+      loc_ar: "السعودية ومصر", loc_en: "Saudi Arabia and Egypt" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;
