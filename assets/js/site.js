@@ -61,6 +61,9 @@
     { file: "sharqawy.jpg", name_ar: "El Sharqawy Motors", name_en: "El Sharqawy Motors",
       desc_ar: "سيارات جديدة ومستعملة", desc_en: "New and used cars",
       loc_ar: "شبرا", loc_en: "Shoubra" },
+    { file: "timetech.jpg", name_ar: "Time Technology", name_en: "Time Technology",
+      desc_ar: "حلول الطاقة الشمسية", desc_en: "Solar solutions",
+      loc_ar: "مصر", loc_en: "Egypt" },
     { file: "logo4.jpg", name_ar: "WTOI — معهد منظمة التجارة العالمية", name_en: "WTOI",
       desc_ar: "دورات التصدير والشحن والتخليص الجمركي", desc_en: "Export, shipping and customs clearance courses",
       loc_ar: "القاهرة", loc_en: "Cairo" },
@@ -105,7 +108,10 @@
       loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
     { file: "sharqawy.jpg", name_ar: "El Sharqawy Motors", name_en: "El Sharqawy Motors",
       desc_ar: "سيارات جديدة ومستعملة", desc_en: "New and used cars",
-      loc_ar: "شبرا", loc_en: "Shoubra" }
+      loc_ar: "شبرا", loc_en: "Shoubra" },
+    { file: "timetech.jpg", name_ar: "Time Technology", name_en: "Time Technology",
+      desc_ar: "حلول الطاقة الشمسية", desc_en: "Solar solutions",
+      loc_ar: "مصر", loc_en: "Egypt" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;
