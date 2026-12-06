@@ -1,0 +1,120 @@
+/* Motion layer. Everything here only applies when html.js-motion is set,
+   which motion.js adds only if JS runs and the visitor has not asked for
+   reduced motion. With JS off or reduced motion on, the site is static. */
+
+/* 1. hero background: two slow drifting light pools */
+.js-motion .hero::before,
+.js-motion .hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(34px);
+}
+.js-motion .hero::before {
+  width: 560px; height: 560px;
+  inset-inline-end: -140px; top: -200px;
+  background: radial-gradient(circle, rgba(255,255,255,.17), rgba(255,255,255,0) 68%);
+  animation: heroDriftA 19s ease-in-out infinite alternate;
+}
+.js-motion .hero::after {
+  width: 420px; height: 420px;
+  inset-inline-start: -120px; bottom: -190px;
+  background: radial-gradient(circle, rgba(255,255,255,.12), rgba(255,255,255,0) 70%);
+  animation: heroDriftB 25s ease-in-out infinite alternate;
+}
+.js-motion .hero .wrap { position: relative; z-index: 1; }
+@keyframes heroDriftA {
+  from { transform: translate3d(0,0,0) scale(1); }
+  to   { transform: translate3d(-46px,34px,0) scale(1.08); }
+}
+@keyframes heroDriftB {
+  from { transform: translate3d(0,0,0) scale(1); }
+  to   { transform: translate3d(38px,-28px,0) scale(1.06); }
+}
+
+/* 2. reveal on scroll */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0,18px,0);
+  transition: opacity .62s cubic-bezier(.22,.68,.28,1), transform .62s cubic-bezier(.22,.68,.28,1);
+  will-change: opacity, transform;
+}
+.js-motion [data-reveal].is-in { opacity: 1; transform: none; }
+.js-motion [data-reveal].is-in { will-change: auto; }
+
+/* 3. counters keep their final text; only the digits move */
+.js-motion .stat b { font-variant-numeric: tabular-nums; }
+
+/* 4. logo strip becomes a slow marquee */
+.js-motion .logo-strip {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  padding: 26px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.js-motion .logo-strip .track {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  width: max-content;
+  direction: ltr;
+  animation: logoScroll 42s linear infinite;
+}
+.js-motion .logo-strip:hover .track,
+.js-motion .logo-strip:focus-within .track { animation-play-state: paused; }
+.js-motion .logo-strip img {
+  max-height: 52px;
+  width: auto;
+  flex: 0 0 auto;
+  filter: grayscale(1);
+  opacity: .7;
+  transition: opacity .2s ease, filter .2s ease;
+}
+.js-motion .logo-strip img:hover { filter: none; opacity: 1; }
+@keyframes logoScroll {
+  from { transform: translate3d(0,0,0); }
+  to   { transform: translate3d(-50%,0,0); }
+}
+
+/* 5. hover and press feedback */
+.js-motion .card { transition: transform .26s ease, box-shadow .26s ease, border-color .26s ease; }
+.js-motion .card:hover { transform: translateY(-4px); }
+.js-motion .card:active { transform: translateY(-1px) scale(.995); }
+.js-motion .btn { transition: transform .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease; }
+.js-motion .btn:hover { transform: translateY(-1px); }
+.js-motion .btn:active { transform: translateY(0) scale(.985); }
+.js-motion .chip { transition: transform .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease; }
+.js-motion .chip:hover { transform: translateY(-1px); }
+.js-motion .chip:active { transform: scale(.97); }
+.js-motion .office { transition: transform .24s ease, box-shadow .24s ease; }
+.js-motion .office:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.js-motion .step .n { transition: transform .3s ease; }
+.js-motion .step:hover .n { transform: scale(1.08); }
+.js-motion .main-nav > a { transition: background-color .18s ease, color .18s ease; }
+
+/* respect a device that asks for less motion, even if the class slipped in */
+@media (prefers-reduced-motion: reduce) {
+  .js-motion .hero::before,
+  .js-motion .hero::after,
+  .js-motion .logo-strip .track { animation: none !important; }
+  .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .js-motion .card, .js-motion .btn, .js-motion .chip, .js-motion .office { transition: none !important; }
+  .js-motion .card:hover, .js-motion .btn:hover, .js-motion .chip:hover, .js-motion .office:hover { transform: none !important; }
+}
+
+
+/* ---- home hero: scroll-driven photo sequence (only with motion on) ---- */
+.js-motion .hero-seq{height:230vh}
+.js-motion .hero-seq .hero-sticky{position:sticky;top:0;height:100vh;min-height:100vh;padding:0}
+.js-motion .hero-seq .hero-media img{transform:scale(1.06)}
+@media(max-width:680px){
+  .js-motion .hero-seq{height:190vh}
+}
+@media (prefers-reduced-motion: reduce){
+  .js-motion .hero-seq{height:auto}
+  .js-motion .hero-seq .hero-sticky{position:relative;height:auto;min-height:min(84vh,720px);padding:92px 0 78px}
+}

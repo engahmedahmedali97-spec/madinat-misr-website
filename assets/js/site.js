@@ -137,7 +137,7 @@
       '<li><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></li></ul></div>" +
       "</div>" +
       '<div class="bottom"><span>&copy; 2026 ' + esc(d.common.company) + ". " + esc(d.common.rights) + "</span>" +
-      '<span><a href="/privacy.html">' + esc(d.legal.privacyH) + '</a> &nbsp;·&nbsp; <a href="/terms.html">' + esc(d.legal.termsH) + "</a></span></div>" +
+      '<span><a href="/privacy.html">' + esc(d.legal.privacyH) + '</a> &nbsp;·&nbsp; <a href="/terms.html">' + esc(d.legal.termsH) + '</a> &nbsp;·&nbsp; <a href="/credits.html">' + (lang === "ar" ? "مصادر الصور" : "Photo credits") + "</a></span></div>" +
       "</div></footer>";
     var slot = $('[data-inc="footer"]');
     if (slot) slot.innerHTML = f;
@@ -175,7 +175,17 @@
     var d = C(), m = $("main");
     document.title = lang === "ar" ? "مدينة مصر للحلول الرقمية | تطوير أعمال وتسويق رقمي وخدمات B2B" : "Madinat Misr Digital Solutions | Business development, digital marketing and B2B";
     m.innerHTML =
-      '<section class="hero"><div class="wrap"><span class="kicker">' + esc(d.home.kicker) + "</span><h1>" + esc(d.home.title) + '</h1><p class="sub">' + esc(d.home.sub) + '</p><div class="btn-row"><a class="btn" href="/quote.html">' + esc(d.home.btn1) + '</a><a class="btn outline" href="/services/index.html">' + esc(d.home.btn2) + "</a></div></div></section>" +
+      '<section class="hero hero-seq">' +
+        '<div class="hero-sticky">' +
+          '<div class="hero-media" aria-hidden="true">' +
+            '<img src="/assets/hero/ins1-900.webp" srcset="/assets/hero/ins1-900.webp 900w, /assets/hero/ins1-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" decoding="async">' +
+            '<img data-srcset="/assets/hero/ins2-900.webp 900w, /assets/hero/ins2-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" decoding="async">' +
+            '<img data-srcset="/assets/hero/ins3-900.webp 900w, /assets/hero/ins3-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" decoding="async">' +
+          '</div>' +
+          '<div class="hero-scrim" aria-hidden="true"></div>' +
+          '<div class="wrap"><span class="kicker">' + esc(d.home.kicker) + "</span><h1>" + esc(d.home.title) + '</h1><p class="sub">' + esc(d.home.sub) + '</p><div class="btn-row"><a class="btn" href="/quote.html">' + esc(d.home.btn1) + '</a><a class="btn outline" href="/services/index.html">' + esc(d.home.btn2) + "</a></div></div>" +
+        '</div>' +
+      '</section>' +
       '<div class="wrap"><div class="stats">' + d.home.stats.map(function (s) {
         return '<div class="stat"><b>' + esc(s.v) + "</b><span>" + esc(s.l) + "</span></div>";
       }).join("") + "</div></div>" +
@@ -451,6 +461,7 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     renderHeader(); renderFooter(); renderPage();
+    if (window.__motionRefresh) window.__motionRefresh();
     window.scrollTo(0, 0);
   }
 
