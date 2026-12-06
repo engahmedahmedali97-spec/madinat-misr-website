@@ -181,7 +181,7 @@ ar: {
     otherService:"خدمة أخرى / غير محدد",
     ok:"تم إرسال طلبك. سنراجعه ونعود إليك خلال 24 ساعة.", sending:"جارٍ الإرسال…",
     errRequired:"مطلوب", errPhone:"رقم الموبايل غير صحيح", errEmail:"البريد الإلكتروني غير صحيح",
-    fallback:"فتحنا واتساب لإكمال إرسال الطلب.", privacy:"بإرسال النموذج توافق على سياسة الخصوصية.", 
+    fallback:"ما قدرناش نستلم الطلب من المتصفح. بياناتك لسه مكتوبة، ابعت نفسها في ضغطة واحدة:", waBtn:"أرسل على واتساب", mailBtn:"أرسل بالبريد", privacy:"بإرسال النموذج توافق على سياسة الخصوصية.", 
     directH:"أو تواصل مباشرة", directP:"لو مش بتحب النماذج، اتصل بنا أو ابعت على واتساب."
   },
   contact: {
@@ -408,7 +408,7 @@ en: {
     otherService:"Another service / not sure",
     ok:"Your request was sent. We will review it and come back within 24 hours.", sending:"Sending…",
     errRequired:"Required", errPhone:"Enter a valid mobile number", errEmail:"Enter a valid email address",
-    fallback:"We opened WhatsApp so you can finish sending.", privacy:"By sending this form you agree to our privacy policy.",
+    fallback:"We could not receive the request from the browser. Your details are still filled in. Send them in one tap:", waBtn:"Send on WhatsApp", mailBtn:"Send by email", privacy:"By sending this form you agree to our privacy policy.",
     directH:"Or contact us directly", directP:"If you prefer not to use forms, call us or message us on WhatsApp."
   },
   contact: {

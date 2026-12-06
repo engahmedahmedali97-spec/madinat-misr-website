@@ -47,7 +47,7 @@
     return data;
   }
 
-  function waText(data, type) {
+  function waLines(data, type) {
     var lines = [];
     lines.push((type === "career" ? "Application: " : "Website request: ") + (data.service || data.role || ""));
     lines.push("Name: " + (data.name || ""));
@@ -58,7 +58,23 @@
     if (data.timeline) lines.push("Timeline: " + data.timeline);
     if (data.experience) lines.push("Experience: " + data.experience);
     if (data.message) lines.push("Message: " + data.message);
-    return encodeURIComponent(lines.join("\n"));
+    return lines;
+  }
+  function waText(data, type) { return encodeURIComponent(waLines(data, type).join("\n")); }
+
+  /* No backend configured, or it refused: never claim it was sent. */
+  function showFallback(form, data, type) {
+    var d = window.COPY[window.__lang()];
+    var st = form.querySelector(".form-status");
+    if (st) { st.className = "form-status bad"; st.textContent = d.quote.fallback; }
+    var box = form.querySelector(".form-fallback");
+    if (!box) { box = document.createElement("div"); box.className = "form-fallback"; form.appendChild(box); }
+    var subj = (type === "career" ? "Job application" : "Website message") + (data.role ? ": " + data.role : "");
+    var wa = "https://wa.me/" + WA + "?text=" + waText(data, type);
+    var mail = "mailto:" + (CFG.email || "info@madinatmisr.com") + "?subject=" + encodeURIComponent(subj) +
+      "&body=" + encodeURIComponent(waLines(data, type).join("\n"));
+    box.innerHTML = '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">' + d.quote.waBtn +
+      '</a><a class="btn outline" href="' + mail + '">' + d.quote.mailBtn + "</a>";
   }
 
   function status(form, msg, kind) {
@@ -127,9 +143,7 @@
         send(data, table).then(function () {
           location.href = "/thank-you.html?type=" + type;
         }).catch(function () {
-          status(form, d.quote.ok, "ok");
-          window.open("https://wa.me/" + WA + "?text=" + waText(data, type), "_blank");
-          form.reset();
+          showFallback(form, data, type);
         });
       });
     });

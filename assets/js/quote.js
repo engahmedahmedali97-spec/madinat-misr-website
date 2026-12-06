@@ -192,7 +192,7 @@
       };
     }
 
-    function waText(p) {
+    function waLines(p) {
       var lines = ["Website request: " + p.service, "Name: " + p.name, "Phone: " + p.phone];
       if (p.email) lines.push("Email: " + p.email);
       if (p.company) lines.push("Company: " + p.company);
@@ -203,7 +203,25 @@
         if (v && (!Array.isArray(v) || v.length)) lines.push(f.label + ": " + (Array.isArray(v) ? v.join(", ") : v));
       });
       if (p.notes) lines.push("Notes: " + p.notes);
-      return encodeURIComponent(lines.join("\n"));
+      return lines;
+    }
+    function waText(p) { return encodeURIComponent(waLines(p).join("\n")); }
+
+    /* No backend configured, or it refused: never claim the request was sent.
+       Show what is happening and hand the visitor one-tap routes to send it. */
+    function showFallback(form, p) {
+      var st = form.querySelector(".form-status");
+      var qq = q;
+      st.className = "form-status bad";
+      st.textContent = qq.fallback;
+      var box = form.querySelector(".form-fallback");
+      if (!box) { box = document.createElement("div"); box.className = "form-fallback"; form.appendChild(box); }
+      var wa = "https://wa.me/" + WA + "?text=" + waText(p);
+      var mail = "mailto:" + (CFG.email || "info@madinatmisr.com") +
+        "?subject=" + encodeURIComponent("Website request: " + p.service) +
+        "&body=" + encodeURIComponent(waLines(p).join("\n"));
+      box.innerHTML = '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">' + esc(qq.waBtn) +
+        '</a><a class="btn outline" href="' + mail + '">' + esc(qq.mailBtn) + "</a>";
     }
 
     function supaPost(p) {
@@ -290,8 +308,7 @@
         send(p).then(function () {
           location.href = "/thank-you.html?type=quote&service=" + encodeURIComponent(p.service_slug);
         }).catch(function () {
-          st.textContent = q.ok; st.className = "form-status ok";
-          window.open("https://wa.me/" + WA + "?text=" + waText(p), "_blank");
+          showFallback(form, p);
         });
       });
     }
