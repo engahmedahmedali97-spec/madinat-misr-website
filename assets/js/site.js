@@ -58,6 +58,9 @@
     { file: "logo3.jpg", name_ar: "Smart City IT", name_en: "Smart City IT",
       desc_ar: "موزع وشريك Huawei في مصر، وحلول إنترنت الأشياء بأجهزة Huawei", desc_en: "Huawei distributor and partner in Egypt, IoT with Huawei devices",
       loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
+    { file: "sharqawy.jpg", name_ar: "El Sharqawy Motors", name_en: "El Sharqawy Motors",
+      desc_ar: "سيارات جديدة ومستعملة", desc_en: "New and used cars",
+      loc_ar: "شبرا", loc_en: "Shoubra" },
     { file: "logo4.jpg", name_ar: "WTOI — معهد منظمة التجارة العالمية", name_en: "WTOI",
       desc_ar: "دورات التصدير والشحن والتخليص الجمركي", desc_en: "Export, shipping and customs clearance courses",
       loc_ar: "القاهرة", loc_en: "Cairo" },
@@ -99,7 +102,10 @@
       loc_ar: "السعودية ومصر", loc_en: "Saudi Arabia and Egypt" },
     { file: "fadl.jpg", name_ar: "عيادات فضل", name_en: "Fadl Clinics",
       desc_ar: "عيادات عامة", desc_en: "General clinics",
-      loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" }
+      loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" },
+    { file: "sharqawy.jpg", name_ar: "El Sharqawy Motors", name_en: "El Sharqawy Motors",
+      desc_ar: "سيارات جديدة ومستعملة", desc_en: "New and used cars",
+      loc_ar: "شبرا", loc_en: "Shoubra" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;
