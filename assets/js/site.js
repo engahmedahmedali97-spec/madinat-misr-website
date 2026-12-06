@@ -96,7 +96,10 @@
       loc_ar: "التجمع الخامس", loc_en: "Fifth Settlement" },
     { file: "valuvera.jpg", name_ar: "Valuvera", name_en: "Valuvera",
       desc_ar: "علامة ملابس رياضية", desc_en: "Sportswear brand",
-      loc_ar: "السعودية ومصر", loc_en: "Saudi Arabia and Egypt" }
+      loc_ar: "السعودية ومصر", loc_en: "Saudi Arabia and Egypt" },
+    { file: "fadl.jpg", name_ar: "عيادات فضل", name_en: "Fadl Clinics",
+      desc_ar: "عيادات عامة", desc_en: "General clinics",
+      loc_ar: "القاهرة الجديدة", loc_en: "New Cairo" }
   ];
   function logoItem(l) {
     var name = lang === "ar" ? l.name_ar : l.name_en;
