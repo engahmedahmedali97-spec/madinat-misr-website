@@ -133,9 +133,63 @@
     paint();
   }
 
+  /* home page: one scroll driver for the whole page.
+     The photo sequence used to end at the hero. Now the same scroll also
+     drives a frieze progress bar, the hieroglyph columns and the project
+     photos, all the way down. Transforms and background positions only;
+     text never moves. */
+  function homeScroll() {
+    if (document.body.getAttribute("data-page") !== "home") return;
+
+    var bar = document.createElement("div");
+    bar.className = "scroll-frieze";
+    bar.setAttribute("aria-hidden", "true");
+    var fill = document.createElement("i");
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+
+    var sections = document.querySelectorAll("main .section, main .cta-band");
+    var photos = document.querySelectorAll("main .client-card .thumb.img img, main .pcard .pc-photo img");
+    var wide = window.matchMedia("(min-width: 900px)");
+    var ticking = false;
+
+    function paint() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.scrollY || doc.scrollTop || 0;
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i], r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) continue;
+        /* -1 when the section is below the fold, +1 when above it */
+        var rel = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        sec.style.setProperty("--ph-y", Math.round(rel * -70) + "px");
+      }
+
+      if (!wide.matches) return;
+      for (var j = 0; j < photos.length; j++) {
+        var pr = photos[j].getBoundingClientRect();
+        if (pr.bottom < -120 || pr.top > window.innerHeight + 120) continue;
+        var c = (pr.top + pr.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        photos[j].style.transform = "translate3d(0," + (c * -16).toFixed(1) + "px,0) scale(1.12)";
+      }
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { paint(); ticking = false; });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    paint();
+  }
+
   function setup() {
     buildMarquee();
     heroSequence();
+    homeScroll();
 
     var sections = document.querySelectorAll("main section:not(.hero), .cta-band");
     Array.prototype.forEach.call(sections, function (sec, i) {

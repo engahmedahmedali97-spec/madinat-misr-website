@@ -130,3 +130,27 @@
   .js-motion .hero-seq{height:auto}
   .js-motion .hero-seq .hero-sticky{position:relative;height:auto;min-height:min(84vh,720px);padding:92px 0 78px}
 }
+
+/* ---- home page: scroll progress frieze along the top edge ---- */
+.scroll-frieze {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  z-index: 60;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .5);
+}
+.scroll-frieze i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background-color: var(--maroon);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='4' viewBox='0 0 24 4'><g fill='none' stroke='%23ffffff' stroke-width='.8' stroke-opacity='.5'><path d='M0 3.2 6 1 12 3.2 18 1 24 3.2'/></g></svg>");
+  background-repeat: repeat-x;
+  background-size: auto 4px;
+}
+html[dir="rtl"] .scroll-frieze i { transform-origin: right; }
+@media (prefers-reduced-motion: reduce) { .scroll-frieze { display: none; } }

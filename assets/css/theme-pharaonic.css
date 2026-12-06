@@ -52,3 +52,110 @@
   .section h2.h { gap: 10px; }
   .section h2.h::before { flex-basis: 20px; width: 20px; height: 20px; background-size: 20px 20px; }
 }
+
+/* ============================================================
+   5. home page only: the pharaonic layer turned up.
+      Everything here is scoped to body[data-page="home"].
+   ============================================================ */
+
+/* temple lintel framing the bottom of the hero */
+body[data-page="home"] .hero-seq .hero-sticky::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 22px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='22' viewBox='0 0 72 22'><g fill='none' stroke='%23ffffff' stroke-width='1.15' stroke-opacity='.62'><path d='M0 21h72'/><path d='M0 2h72' stroke-opacity='.4'/><path d='M8 21V6M20 21V6M32 21V6M44 21V6M56 21V6M68 21V6' stroke-opacity='.35'/><circle cx='14' cy='13' r='2.1'/><circle cx='38' cy='13' r='2.1'/><circle cx='62' cy='13' r='2.1'/></g></svg>");
+  background-repeat: repeat-x;
+  background-size: auto 22px;
+}
+
+/* hieroglyph columns down both edges of the hero */
+body[data-page="home"] .hero-scrim::before,
+body[data-page="home"] .hero-scrim::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 74px;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='74' height='120' viewBox='0 0 74 120'><g fill='none' stroke='%23ffffff' stroke-width='1.05' stroke-opacity='.5'><path d='M18 14c6 6 6 15 0 21-6-6-6-15 0-21z'/><path d='M18 44h14M25 44v16'/><path d='M11 70h22l-11 14z'/><circle cx='22' cy='102' r='7'/><path d='M52 8v104' stroke-opacity='.3'/></g></svg>");
+  background-repeat: repeat-y;
+  background-size: 74px auto;
+  opacity: .5;
+}
+body[data-page="home"] .hero-scrim::before { inset-inline-start: 0; }
+body[data-page="home"] .hero-scrim::after { inset-inline-end: 0; }
+
+/* a hieroglyph column down the page margin, drifting with scroll */
+body[data-page="home"] main .section::after,
+body[data-page="home"] main .cta-band::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 62px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='62' height='110' viewBox='0 0 62 110'><g fill='none' stroke='%236b0a0a' stroke-width='1' stroke-opacity='.55'><path d='M16 12c6 6 6 15 0 21-6-6-6-15 0-21z'/><path d='M9 46h16l-8 12z'/><path d='M12 70h10M17 70v14'/><circle cx='17' cy='98' r='5.5'/></g></svg>");
+  background-repeat: repeat-y;
+  background-size: 62px auto;
+  background-position: 0 var(--ph-y, 0px);
+  opacity: .16;
+}
+body[data-page="home"] main .cta-band { position: relative; overflow: hidden; }
+body[data-page="home"] main .cta-band::after {
+  opacity: .34;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='62' height='110' viewBox='0 0 62 110'><g fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='.6'><path d='M16 12c6 6 6 15 0 21-6-6-6-15 0-21z'/><path d='M9 46h16l-8 12z'/><path d='M12 70h10M17 70v14'/><circle cx='17' cy='98' r='5.5'/></g></svg>");
+}
+
+/* heavier frieze between home sections */
+body[data-page="home"] .section + .section::before,
+body[data-page="home"] .cta-band::before {
+  height: 18px;
+  background-size: auto 18px;
+  opacity: .5;
+}
+
+/* stronger hieroglyph field behind the tinted home sections */
+body[data-page="home"] .section.cream,
+body[data-page="home"] .section.soft {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><g fill='none' stroke='%236b0a0a' stroke-width='1' stroke-opacity='.12'><path d='M34 22c9 9 9 23 0 32-9-9-9-23 0-32z'/><path d='M104 86c9 9 9 23 0 32-9-9-9-23 0-32z'/><path d='M70 66l10 10-10 10-10-10z'/><path d='M0 60h140' stroke-dasharray='3 15' stroke-opacity='.1'/><path d='M60 0v140' stroke-dasharray='3 15' stroke-opacity='.1'/></g></svg>");
+  background-size: 140px 140px;
+}
+
+/* the 18px chevron bands slide sideways as the page scrolls.
+   Only an 18px strip repaints, so this stays cheap on a phone. */
+body[data-page="home"] .section + .section::before,
+body[data-page="home"] .cta-band::before {
+  background-position-x: calc(var(--ph-y, 0px) * 0.9);
+}
+
+/* larger lotus mark beside home section headings */
+body[data-page="home"] .section h2.h { gap: 14px; }
+body[data-page="home"] .section h2.h::before {
+  flex-basis: 30px;
+  width: 30px;
+  height: 30px;
+  background-size: 30px 30px;
+  opacity: .9;
+}
+
+/* the stats strip sits in a temple gateway */
+body[data-page="home"] .stats {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 130px 130px 14px 14px / 62px 62px 14px 14px;
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 900px) {
+  body[data-page="home"] .hero-scrim::before,
+  body[data-page="home"] .hero-scrim::after { display: none; }
+  body[data-page="home"] main .section::after,
+  body[data-page="home"] main .cta-band::after { display: none; }
+  body[data-page="home"] .section h2.h::before { flex-basis: 24px; width: 24px; height: 24px; background-size: 24px 24px; }
+  body[data-page="home"] .stats { padding: 20px 16px 18px; border-radius: 90px 90px 12px 12px / 44px 44px 12px 12px; }
+}
