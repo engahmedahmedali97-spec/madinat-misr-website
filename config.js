@@ -13,6 +13,6 @@ window.SITE_CONFIG = {
   leadsTable: "leads",
   /* Google Apps Script web app URL: appends each lead to the Google Sheet and emails info@madinatmisr.com.
      Setup steps: docs/google-sheet-email-ar.md. Leave empty to skip. */
-  sheetWebhook: "",
+  sheetWebhook: "https://script.google.com/macros/s/AKfycbz7wMBI6-G3rp2NoXV9V61isgyh-b9filg9IzlzpxWdDXZgJKQdimjiEHT2xwJ3oaiy/exec",
   careersTable: "applications"
 };

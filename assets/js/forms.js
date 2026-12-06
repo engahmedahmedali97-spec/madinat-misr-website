@@ -99,13 +99,20 @@
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
 
+  /* Apps Script answers a POST with a 302 to script.googleusercontent.com,
+     which fetch follows on its own. Count it as sent only when it says so. */
   function sheet(data) {
     if (!CFG.sheetWebhook || !window.fetch) return Promise.resolve(false);
     return fetch(CFG.sheetWebhook, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(data)
-    }).then(function () { return true; }).catch(function () { return false; });
+    }).then(function (r) {
+      if (!r.ok) return false;
+      return r.text().then(function (t) {
+        try { return JSON.parse(t).ok !== false; } catch (e) { return true; }
+      });
+    }).catch(function () { return false; });
   }
 
   function send(data, table) {

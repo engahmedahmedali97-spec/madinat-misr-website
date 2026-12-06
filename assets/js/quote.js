@@ -239,13 +239,21 @@
       }).then(function (r) { return r.ok; }).catch(function () { return false; });
     }
 
+    /* Apps Script answers a POST with a 302 to script.googleusercontent.com,
+       which fetch follows on its own (the app sends CORS headers on both hops).
+       Count it as sent only when the response really says so. */
     function sheetPost(p) {
       if (!CFG.sheetWebhook || !window.fetch) return Promise.resolve(false);
       return fetch(CFG.sheetWebhook, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(p)
-      }).then(function () { return true; }).catch(function () { return false; });
+      }).then(function (r) {
+        if (!r.ok) return false;
+        return r.text().then(function (t) {
+          try { return JSON.parse(t).ok !== false; } catch (e) { return true; }
+        });
+      }).catch(function () { return false; });
     }
 
     function send(p) {
