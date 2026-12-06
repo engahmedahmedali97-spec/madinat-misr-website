@@ -26,10 +26,6 @@
       ],
       "results_ar": [
         {
-          "value": "1,054",
-          "label": "تسجيل حقيقي من القطاع الطبي في 4 شهور"
-        },
-        {
           "value": "40",
           "label": "عارضًا"
         },
@@ -51,10 +47,6 @@
         }
       ],
       "results_en": [
-        {
-          "value": "1,054",
-          "label": "real registrations from the medical sector in 4 months"
-        },
         {
           "value": "40",
           "label": "exhibitors"
