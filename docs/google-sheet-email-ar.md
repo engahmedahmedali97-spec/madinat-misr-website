@@ -22,7 +22,8 @@ function doPost(e) {
   }
   var specs = data.specs ? JSON.stringify(data.specs) : '';
   sh.appendRow([
-    new Date(), data.form || 'quote', data.service || '', data.name || '', data.phone || '',
+    new Date(), data.form || 'quote', data.service || '', data.name || '',
+    data.phone ? "'" + data.phone : '',
     data.email || '', data.company || '', data.budget || '', data.timeline || '',
     data.role || '', data.experience || '', specs, data.notes || data.message || '',
     data.lang || '', data.page || ''
@@ -40,6 +41,8 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }
 ```
+
+   علامة `'` قبل رقم الموبايل مقصودة: من غيرها شيت جوجل بيحوّل `01006993222` لرقم ويكلّي الصفر اللي في الأول، فالرقم يبقى `1006993222`. العلامة نفسها مش بتظهر في الخلية، بس بتخلي الشيت يخزّن الرقم كنص زي ما هو.
 
 4. اضغط **Deploy > New deployment > Web app**:
    - Execute as: **Me**
