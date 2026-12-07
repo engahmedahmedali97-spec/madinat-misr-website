@@ -206,7 +206,7 @@
       });
     });
 
-    var stats = document.querySelectorAll(".stat b");
+    var stats = document.querySelectorAll(".stat b, .kpi b, .pc-scale b");
     Array.prototype.forEach.call(stats, function (el) {
       observe(el, countUp);
     });

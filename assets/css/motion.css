@@ -154,3 +154,64 @@
 }
 html[dir="rtl"] .scroll-frieze i { transform-origin: right; }
 @media (prefers-reduced-motion: reduce) { .scroll-frieze { display: none; } }
+
+/* ============================================================
+   Site-wide animation layer. Transform and opacity only.
+   Everything is under .js-motion, which motion.js adds only for
+   visitors who have not asked for reduced motion.
+   ============================================================ */
+
+/* page enter: opacity only, so nothing moves while reading */
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.js-motion main { animation: pageIn .45s ease both; }
+
+/* section transition: the frieze band draws out from the centre as a section arrives */
+.js-motion .section[data-reveal]::before,
+.js-motion .cta-band[data-reveal]::before {
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform .9s cubic-bezier(.22,.68,.28,1);
+}
+.js-motion .section[data-reveal].is-in::before,
+.js-motion .cta-band[data-reveal].is-in::before { transform: scaleX(1); }
+
+/* links: an underline sweeps in, no layout change */
+.js-motion .more,
+.js-motion .site-foot a,
+.js-motion .crumbs a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0 1.5px;
+  transition: background-size .28s ease, color .2s ease;
+}
+html[dir="ltr"] .js-motion .more,
+html[dir="ltr"] .js-motion .site-foot a,
+html[dir="ltr"] .js-motion .crumbs a { background-position: 0 100%; }
+.js-motion .more:hover,
+.js-motion .card:hover .more,
+.js-motion .site-foot a:hover,
+.js-motion .crumbs a:hover { background-size: 100% 1.5px; }
+
+/* cards and photos */
+.js-motion .client-card .thumb img,
+.js-motion .pc-photo img { transition: transform .6s cubic-bezier(.22,.68,.28,1); }
+.js-motion .client-card:hover .thumb img,
+.js-motion .pcard:hover .pc-photo img { transform: scale(1.05); }
+.js-motion .pcard { transition: transform .26s ease, box-shadow .26s ease; }
+.js-motion .pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.js-motion .ico { transition: background-color .2s ease, color .2s ease, transform .3s ease; }
+.js-motion .card:hover .ico,
+.js-motion .step:hover .ico { transform: translateY(-3px) scale(1.05); }
+.js-motion .kpi { transition: transform .26s ease; }
+.js-motion .kpi:hover { transform: translateY(-3px); }
+.js-motion .logo-item { transition: transform .22s ease; }
+.js-motion .logo-item:hover { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion main { animation: none; }
+  .js-motion .section[data-reveal]::before,
+  .js-motion .cta-band[data-reveal]::before { transform: none; transition: none; }
+  .js-motion .pcard, .js-motion .kpi, .js-motion .logo-item, .js-motion .ico,
+  .js-motion .client-card .thumb img, .js-motion .pc-photo img, .js-motion .more { transition: none !important; transform: none !important; }
+}
