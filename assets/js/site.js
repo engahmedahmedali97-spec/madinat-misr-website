@@ -251,6 +251,28 @@
   }
 
   /* ---------- pages ---------- */
+  /* line-art icons for the home page, one stroke style, currentColor */
+  var ICONS = {
+    "business-development": '<path d="M4 38h40M8 38V28h8v10M20 38V19h8v19M32 38V9h8v29"/><path d="M8 20 20 11l9 4 11-9" /><path d="M35 6h5v5"/>',
+    "digital-marketing": '<rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8"/><path d="M13 26l7-7 5 4 9-9"/>',
+    "team-outsourcing": '<circle cx="24" cy="15" r="6"/><circle cx="9" cy="19" r="4.2"/><circle cx="39" cy="19" r="4.2"/><path d="M12 40c0-8 5-13 12-13s12 5 12 13M2 36c0-5 3-8 7-8M46 36c0-5-3-8-7-8"/>',
+    "sales": '<path d="M5 8h38L29 26v13l-10 4V26z"/>',
+    "b2b": '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-7 5-7 31 0 36M24 6c7 5 7 31 0 36"/>',
+    since: '<circle cx="24" cy="26" r="9"/><path d="M24 6v6M6 26h6M36 26h6M11 13l4 4M37 13l-4 4M4 40h40"/>',
+    doing: '<path d="M9 26l10 10L40 12"/><path d="M6 44h36"/>',
+    numbers: '<path d="M6 42V6M6 42h38"/><path d="M13 34v-8M23 34V16M33 34V22M43 34V10" stroke-width="3"/>',
+    network: '<circle cx="24" cy="24" r="5"/><circle cx="8" cy="10" r="4"/><circle cx="40" cy="10" r="4"/><circle cx="8" cy="38" r="4"/><circle cx="40" cy="38" r="4"/><path d="M11 13l9 7M37 13l-9 7M11 35l9-7M37 35l-9-7"/>',
+    meet: '<path d="M6 9h26v17H17l-8 7v-7H6z"/><path d="M36 20h6v17h-3v6l-7-6H20v-5"/>',
+    plan: '<path d="M11 4h20l8 8v32H11z"/><path d="M31 4v8h8M17 22h16M17 29h16M17 36h10"/>',
+    run: '<circle cx="24" cy="24" r="7"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/>',
+    measure: '<path d="M6 40 18 26l8 7L42 9"/><path d="M32 9h10v10"/>'
+  };
+  function ico(key) {
+    return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[key] || "") + "</svg></span>";
+  }
+  var WHY_ICONS = ["since", "doing", "numbers", "network"];
+  var PROC_ICONS = ["meet", "plan", "run", "measure"];
+
   function renderHome() {
     var d = C(), m = $("main");
     document.title = lang === "ar" ? "مدينة مصر للحلول الرقمية | تطوير أعمال وتسويق رقمي وخدمات B2B" : "Madinat Misr Digital Solutions | Business development, digital marketing and B2B";
@@ -270,18 +292,18 @@
         return '<div class="stat"><b>' + esc(s.v) + "</b><span>" + esc(s.l) + "</span></div>";
       }).join("") + "</div></div>" +
       '<section class="section tight"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">' + esc(d.common.trusted) + '</p><div class="logo-strip">' + LOGOS.map(logoItem).join("") + "</div></div></section>" +
-      '<section class="section"><div class="wrap"><span class="eyebrow">' + esc(d.nav.services) + "</span><h2 class=\"h\">" + esc(d.home.servicesH) + '</h2><p class="sub">' + esc(d.home.servicesSub) + '</p><div class="grid g3" style="margin-top:34px">' +
+      '<section class="section"><div class="wrap"><span class="eyebrow">' + esc(d.nav.services) + "</span><h2 class=\"h\">" + esc(d.home.servicesH) + '</h2><div class="grid g3" style="margin-top:34px">' +
       d.home.services.map(function (s) {
-        return '<a class="card link" href="/services/' + s.slug + '.html"><span class="num">' + esc(s.n) + "</span><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + "</p><ul>" + s.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul><span class="more">' + esc(d.cta.explore) + " &larr;</span></a>";
+        return '<a class="card link svc-card" href="/services/' + s.slug + '.html">' + ico(s.slug) + '<span class="num">' + esc(s.n) + "</span><h3>" + esc(s.t) + "</h3><ul>" + s.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul><span class="more">' + esc(d.cta.explore) + " &larr;</span></a>";
       }).join("") + "</div></div></section>" +
-      '<section class="section cream" id="work-strip"><div class="wrap"><span class="eyebrow">' + esc(d.nav.work) + "</span><h2 class=\"h\">" + esc(d.home.workH) + '</h2><p class="sub">' + esc(d.home.workSub) + '</p><div class="grid g3" id="homeWork" style="margin-top:34px"></div><div class="btn-row"><a class="btn outline" href="/work/index.html">' + esc(d.cta.allWork) + "</a></div></div></section>" +
+      '<section class="section cream" id="work-strip"><div class="wrap"><span class="eyebrow">' + esc(d.nav.work) + "</span><h2 class=\"h\">" + esc(d.home.workH) + '</h2><div class="grid g3" id="homeWork" style="margin-top:34px"></div><div class="btn-row"><a class="btn outline" href="/work/index.html">' + esc(d.cta.allWork) + "</a></div></div></section>" +
       '<section class="section"><div class="wrap"><div class="two-col"><div><span class="eyebrow">' + esc(d.nav.about) + "</span><h2 class=\"h\">" + esc(d.home.whyH) + "</h2><p class=\"sub\">" + esc(d.common.tagline) + '</p><div class="btn-row"><a class="btn outline" href="/about.html">' + esc(d.cta.readMore) + "</a></div></div><div class=\"steps\">" +
-      d.home.why.map(function (w, i) { return '<div class="step"><span class="n">' + (i + 1) + "</span><div><h4>" + esc(w.t) + "</h4><p>" + esc(w.d) + "</p></div></div>"; }).join("") +
+      d.home.why.map(function (w, i) { return '<div class="step">' + ico(WHY_ICONS[i]) + "<div><h4>" + esc(w.t) + "</h4></div></div>"; }).join("") +
       "</div></div></div></section>" +
-      '<section class="section soft"><div class="wrap"><h2 class="h">' + esc(d.home.processH) + '</h2><p class="sub">' + esc(d.home.processSub) + '</p><div class="grid g2" style="margin-top:30px">' +
-      d.home.process.map(function (p) { return '<div class="card"><h3>' + esc(p.t) + "</h3><p>" + esc(p.d) + "</p></div>"; }).join("") +
+      '<section class="section soft"><div class="wrap"><h2 class="h">' + esc(d.home.processH) + '</h2><div class="grid g2" style="margin-top:30px">' +
+      d.home.process.map(function (p, i) { return '<div class="card proc-card">' + ico(PROC_ICONS[i]) + "<h3>" + esc(p.t) + "</h3></div>"; }).join("") +
       "</div></div></section>" +
-      '<section class="section"><div class="wrap"><h2 class="h">' + esc(d.home.officesH) + '</h2><p class="sub">' + esc(d.home.officesSub) + "</p><div style=\"margin-top:28px\">" + officesGrid() + "</div></div></section>" +
+      '<section class="section"><div class="wrap"><h2 class="h">' + esc(d.home.officesH) + "</h2><div style=\"margin-top:28px\">" + officesGrid() + "</div></div></section>" +
       '<section class="section soft"><div class="wrap"><div class="grid g2">' +
       '<a class="card link" href="' + AI_URL + '" target="_blank" rel="noopener"><span class="num">' + esc(d.common.live) + "</span><h3>" + esc(d.common.ai) + "</h3><p>" + esc(d.common.aiNote) + '</p><span class="more">' + esc(d.cta.readMore) + " &larr;</span></a>" +
       '<a class="card link" href="' + PROFILE + '" download><span class="num">PDF</span><h3>' + esc(d.common.profile) + "</h3><p>" + esc(d.about.sub) + '</p><span class="more">PDF &larr;</span></a>' +

@@ -159,3 +159,20 @@ body[data-page="home"] .stats {
   body[data-page="home"] .section h2.h::before { flex-basis: 24px; width: 24px; height: 24px; background-size: 24px 24px; }
   body[data-page="home"] .stats { padding: 20px 16px 18px; border-radius: 90px 90px 12px 12px / 44px 44px 12px 12px; }
 }
+
+/* ---- home: icon-first blocks (line art in a temple-gateway frame) ---- */
+.ico{display:inline-flex;align-items:center;justify-content:center;width:68px;height:76px;flex:0 0 68px;color:var(--maroon);background:var(--maroon-soft);border:1px solid rgba(107,10,10,.22);border-radius:34px 34px 8px 8px;margin-bottom:14px}
+.ico svg{width:38px;height:38px}
+.svc-card .ico{width:76px;height:86px;border-radius:38px 38px 10px 10px}
+.svc-card .ico svg{width:44px;height:44px}
+.svc-card ul{margin-top:10px}
+.step .ico{margin:0;flex:0 0 58px;width:58px;height:66px;border-radius:29px 29px 8px 8px}
+.step{align-items:center}
+.step h4{font-size:18px;margin:0}
+.proc-card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px}
+.proc-card h3{margin:0}
+.proc-card .ico{margin-bottom:12px}
+.js-motion .card:hover .ico{background:var(--maroon);color:#fff}
+.ico{transition:background-color .2s,color .2s}
+@media(max-width:680px){.svc-card .ico{width:64px;height:72px}.svc-card .ico svg{width:36px;height:36px}}
+body[data-page="home"] #homeWork .client-card .body p{display:none}
